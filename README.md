@@ -23,6 +23,10 @@ El proyecto utiliza compileSdk 37, Gradle 9.6.0, AGP 9.4.1, Kotlin 2.2.10, Navig
 
 ## Estructura
 
+### Vista de la aplicación
+
+<img src="docs/capturas/01-lista.png" alt="Lista de combates" width="240"> <img src="docs/capturas/02-detalle.png" alt="Detalle y estadísticas" width="240"> <img src="docs/capturas/03-formulario.png" alt="Formulario de creación" width="240">
+
 ```text
 app/src/main/java/com/example/fantasy_kengan/
   MainActivity.kt                 Inicio de Compose
