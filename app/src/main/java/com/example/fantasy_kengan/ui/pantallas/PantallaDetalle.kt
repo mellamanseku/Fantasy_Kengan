@@ -9,6 +9,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
+import com.bumptech.glide.integration.compose.GlideImage
 import androidx.compose.ui.unit.dp
 import com.example.fantasy_kengan.data.LuchadoresData
 import com.example.fantasy_kengan.model.Luchador
@@ -19,7 +20,9 @@ import java.util.Locale
 fun PantallaDetalle(
     luchador: Luchador,
     registros: List<Luchador>,
-    onVolver: () -> Unit
+    onVolver: () -> Unit,
+    puedeEditar: Boolean,
+    onEditar: () -> Unit
 ) {
     val combates = registros.filter {
         it.nombre == luchador.nombre
@@ -42,6 +45,9 @@ fun PantallaDetalle(
                     TextButton(onClick = onVolver) {
                         Text("←")
                     }
+                },
+                actions = {
+                    if (puedeEditar) TextButton(onClick = onEditar) { Text("Editar") }
                 }
             )
         }
@@ -54,14 +60,21 @@ fun PantallaDetalle(
                 .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
-            Image(
-                painter = painterResource(luchador.imagen),
-                contentDescription = luchador.nombre,
-                contentScale = ContentScale.Fit,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(300.dp)
-            )
+            if (luchador.imagenUrl.isNotBlank()) {
+                GlideImage(
+                    model = luchador.imagenUrl,
+                    contentDescription = luchador.nombre,
+                    contentScale = ContentScale.Fit,
+                    modifier = Modifier.fillMaxWidth().height(300.dp)
+                )
+            } else {
+                Image(
+                    painter = painterResource(luchador.imagen),
+                    contentDescription = luchador.nombre,
+                    contentScale = ContentScale.Fit,
+                    modifier = Modifier.fillMaxWidth().height(300.dp)
+                )
+            }
 
             Text(
                 text = luchador.nombre,
