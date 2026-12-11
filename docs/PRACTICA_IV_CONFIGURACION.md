@@ -1,0 +1,58 @@
+# Practica IV — Firebase y ViewModel
+
+Esta rama amplía la práctica previa (Kengan Fantasy) en lugar de sustituirla.
+
+## Configuración necesaria (pasos que debes completar en Firebase Console)
+
+1. Abre tu proyecto Firebase, en este caso `pgl-joaquinalexander`.
+2. En Configuración del proyecto, añade **una app Android** con exactamente este ID:
+   `com.example.fantasy_kengan`.
+   No uses el paquete de otra práctica (`com.example.estudioserio`).
+3. Descarga el archivo **google-services.json** y cópialo en
+   `app/google-services.json`. El archivo real está excluido por .gitignore.
+4. En **Authentication > Sign-in method**, activa **Correo electrónico/contraseña**.
+5. En **Firestore Database**, crea la base si no existe.
+6. Copia las reglas del archivo `firestore.rules` a la pestaña **Reglas** y publícalas.
+   No dejes las reglas de prueba abiertas.
+7. Abre el proyecto en Android Studio y sincroniza Gradle. Ejecuta en un teléfono/emulador.
+8. Registra una cuenta desde la pantalla de acceso. Crea un combate y confirma que aparece
+   en Firestore, en la colección **combates**. Cierra y abre la aplicación: debe seguir allí.
+9. Prueba editar y borrar un combate propio. Con una segunda cuenta comprueba que no
+   puede editar ni borrar los registros del primer usuario.
+10. Para enviar un SMS, escribe un número y pulsa el botón. El teléfono debe tener
+    capacidad de SMS y una SIM activa. Android pedirá permiso SEND_SMS.
+
+## Qué hace cada parte
+
+- `data/FirebaseRepository.kt`: convierte los documentos en Luchador y observa cambios
+  con `addSnapshotListener`. Usa `await()` para guardar, actualizar y borrar.
+- `shared/FantasyViewModel.kt`: contiene la lista observable (`StateFlow`), la carga
+  en tiempo real y los estados de error/guardado; ejecuta operaciones con `viewModelScope`.
+- `shared/AuthViewModel.kt`: iniciar sesión, crear cuenta, cerrar sesión, recuperar clave.
+- `navigation/Navigation.kt`: observa los ViewModels; pasa **datos y callbacks** a las
+  pantallas y no les pasa objetos ViewModel. Contiene la gestión del permiso de SMS.
+- `ui/pantallas/PantallaAcceso.kt`: login y registro.
+- `ui/pantallas/PantallaCrear.kt`: formulario para crear/editar; `imagenUrl` opcional.
+- `ui/componentes/TarjetaLuchador.kt` y `PantallaDetalle.kt`: Glide carga la URL
+  de la imagen si existe y muestra la imagen local si está vacía.
+
+## Seguridad
+
+Las reglas de Firestore impiden que otros usuarios editen o borren combates ajenos.
+El campo `ownerUid` se asigna al usuario autenticado al crear un documento.
+No subas contraseñas ni el JSON real de Firebase a GitHub.
+No es suficiente proteger los botones en la interfaz; se deben publicar las reglas.
+
+## Datos anteriores
+
+Los ejemplos de la práctica III permanecen en `LuchadoresData.kt` como material de
+referencia, pero no se insertan automáticamente en Firestore para evitar duplicados o
+atribuirlos a un usuario equivocado. La colección nueva se inicia vacía y cada usuario
+puede crear sus combates.
+
+## Verificación pendiente
+
+La integración depende de crear/registrar la app en Firebase y del archivo
+`app/google-services.json` local. El código publicado no ha sido compilado ni
+ejecutado en el dispositivo desde este entorno. Revisa Sync, Build y los flujos reales
+de login, creación, cambios en tiempo real, edición, borrado y SMS antes de entregar.

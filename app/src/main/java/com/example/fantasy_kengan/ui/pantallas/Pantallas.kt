@@ -19,9 +19,13 @@ fun PantallaLista(
     luchadores: List<Luchador>,
     onCrear: () -> Unit,
     onDetalle: (Int) -> Unit,
-    onBorrar: (List<Int>) -> Unit
+    onBorrar: (List<Int>) -> Unit,
+    usuarioId: String,
+    onSalir: () -> Unit,
+    onEnviarSms: (String) -> Unit
 ) {
     val textoBusqueda = rememberTextFieldState()
+    var telefono by remember { mutableStateOf("") }
 
     var empresaSeleccionada by remember {
         mutableStateOf("")
@@ -110,6 +114,21 @@ fun PantallaLista(
                 .padding(horizontal = 16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
+            Row(modifier = Modifier.fillMaxWidth()) {
+                Text("Usuario conectado", modifier = Modifier.weight(1f))
+                TextButton(onClick = onSalir) { Text("Cerrar sesion") }
+            }
+            OutlinedTextField(
+                value = telefono,
+                onValueChange = { telefono = it },
+                label = { Text("Telefono para enviar SMS") },
+                modifier = Modifier.fillMaxWidth()
+            )
+            OutlinedButton(
+                onClick = { onEnviarSms(telefono) },
+                modifier = Modifier.fillMaxWidth()
+            ) { Text("Enviar SMS del mejor luchador") }
+
             BuscadorEmpresa(
                 empresas = LuchadoresData.empresas,
                 texto = textoBusqueda,
@@ -149,7 +168,7 @@ fun PantallaLista(
                 ) { luchador ->
                     tarjetaLuchador (
                         luchador = luchador,
-                        modoBorrado = modoBorrado,
+                        modoBorrado = modoBorrado && luchador.ownerUid == usuarioId,
                         seleccionado = seleccionados.contains(
                             luchador.id
                         ),

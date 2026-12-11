@@ -9,6 +9,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
+import com.bumptech.glide.integration.compose.GlideImage
 import androidx.compose.ui.unit.dp
 import com.example.fantasy_kengan.model.Luchador
 
@@ -56,12 +57,21 @@ fun tarjetaLuchador(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            Image(
-                painter = painterResource(luchador.imagen),
-                contentDescription = "Retrato de ${luchador.nombre}",
-                contentScale = ContentScale.Crop,
-                modifier = Modifier.size(76.dp)
-            )
+            if (luchador.imagenUrl.isNotBlank()) {
+                GlideImage(
+                    model = luchador.imagenUrl,
+                    contentDescription = "Retrato de ${luchador.nombre}",
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier.size(76.dp)
+                )
+            } else {
+                Image(
+                    painter = painterResource(luchador.imagen),
+                    contentDescription = "Retrato de ${luchador.nombre}",
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier.size(76.dp)
+                )
+            }
 
             Column(
                 modifier = Modifier.weight(1f)
