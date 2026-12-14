@@ -12,7 +12,7 @@ Esta rama amplía la práctica previa (Kengan Fantasy) en lugar de sustituirla.
    `app/google-services.json`. El archivo real está excluido por .gitignore.
 4. En **Authentication > Sign-in method**, activa **Correo electrónico/contraseña**.
 5. En **Firestore Database**, crea la base si no existe.
-6. Copia las reglas del archivo `firestore.rules` a la pestaña **Reglas** y publícalas.
+6. Abre **Reglas** en Firestore. Si reutilizas una base con otras colecciones, conserva sus reglas y añade únicamente el bloque `match /combates/{id}` del archivo `firestore.rules`. Comprueba que ninguna regla general permita editar combates ajenos antes de publicar.
    No dejes las reglas de prueba abiertas.
 7. Abre el proyecto en Android Studio y sincroniza Gradle. Ejecuta en un teléfono/emulador.
 8. Registra una cuenta desde la pantalla de acceso. Crea un combate y confirma que aparece

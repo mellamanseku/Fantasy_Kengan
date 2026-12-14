@@ -1,3 +1,5 @@
+@file:OptIn(com.bumptech.glide.integration.compose.ExperimentalGlideComposeApi::class)
+
 package com.example.fantasy_kengan.ui.pantallas
 
 import androidx.compose.foundation.Image
