@@ -22,31 +22,34 @@ import kotlin.math.roundToInt
 @Composable
 fun PantallaCrear(
     onGuardar: (Luchador) -> Unit,
-    onCancelar: () -> Unit
+    onCancelar: () -> Unit,
+    inicial: Luchador? = null
 ) {
     var nombre by rememberSaveable {
-        mutableStateOf("")
+        mutableStateOf(inicial?.nombre ?: "")
     }
 
     var empresa by rememberSaveable {
-        mutableStateOf("")
+        mutableStateOf(inicial?.empresa ?: "")
     }
 
     var rival by rememberSaveable {
-        mutableStateOf("")
+        mutableStateOf(inicial?.empresaRival ?: "")
     }
 
     var puntos by rememberSaveable {
-        mutableStateOf(0f)
+        mutableStateOf(inicial?.puntos?.toFloat() ?: 0f)
     }
 
     var fecha by rememberSaveable {
-        mutableStateOf("")
+        mutableStateOf(inicial?.fecha ?: "")
     }
 
     var estilos by rememberSaveable {
-        mutableStateOf(listOf<String>())
+        mutableStateOf(inicial?.estilos ?: emptyList<String>())
     }
+
+    var imagenUrl by rememberSaveable { mutableStateOf(inicial?.imagenUrl ?: "") }
 
     var mostrarCalendario by remember {
         mutableStateOf(false)
@@ -76,34 +79,35 @@ fun PantallaCrear(
         }
 
         val nuevo = Luchador(
-            id = 0,
+            id = inicial?.id ?: 0,
             nombre = nombre,
             empresa = empresa,
             estilos = estilos,
             puntos = puntos.roundToInt(),
             empresaRival = rival,
             fecha = fecha,
-            imagen = LuchadoresData.imagenDe(nombre)
+            imagen = LuchadoresData.imagenDe(nombre),
+            imagenUrl = imagenUrl.trim(),
+            firestoreId = inicial?.firestoreId ?: "",
+            ownerUid = inicial?.ownerUid ?: ""
         )
 
         onGuardar(nuevo)
     }
 
     // El botón Atrás del sistema hace lo mismo que la flecha.
-    BackHandler {
-        guardarYVolver()
-    }
+    BackHandler { onCancelar() }
 
     Scaffold(
         topBar = {
             TopAppBar(
                 title = {
-                    Text("Nuevo combate")
+                    Text(if (inicial == null) "Nuevo combate" else "Editar combate")
                 },
                 navigationIcon = {
                     TextButton(
                         onClick = {
-                            guardarYVolver()
+                            onCancelar()
                         }
                     ) {
                         Text("←")
@@ -126,7 +130,7 @@ fun PantallaCrear(
             verticalArrangement = Arrangement.spacedBy(18.dp)
         ) {
             Text(
-                text = "Completa el combate y pulsa la flecha para guardarlo.",
+                text = "Completa el combate y pulsa Guardar.",
                 style = MaterialTheme.typography.bodyMedium
             )
 
@@ -218,6 +222,17 @@ fun PantallaCrear(
                         "Fecha: $fecha"
                     }
                 )
+            }
+
+            OutlinedTextField(
+                value = imagenUrl,
+                onValueChange = { imagenUrl = it },
+                label = { Text("URL de imagen (opcional)") },
+                modifier = Modifier.fillMaxWidth()
+            )
+
+            Button(onClick = { guardarYVolver() }, modifier = Modifier.fillMaxWidth()) {
+                Text(if (inicial == null) "Guardar combate" else "Guardar cambios")
             }
 
             if (error.isNotBlank()) {

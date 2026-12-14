@@ -1,60 +1,50 @@
-# Kengan Fantasy
+# Kengan Fantasy — Practica IV (Firebase + ViewModel)
 
-Práctica de PGL desarrollada en Kotlin con Jetpack Compose. La aplicación permite registrar actuaciones de luchadores de Kengan Ashura en combates y consultar sus estadísticas.
+Aplicacion educativa Android con Kotlin y Jetpack Compose, basada en la practica anterior
+de Kengan Fantasy. Los combates se guardan en Cloud Firestore y se sincronizan en tiempo real.
 
-Cada registro representa un combate de un luchador. Un mismo personaje puede aparecer varias veces. Los combates iniciales, las fechas y las puntuaciones son ficticios para probar la aplicación.
+## Funciones
 
-## Abrir y ejecutar
+- Lista de combates, filtro por empresa, detalle y media de puntos por luchador.
+- Alta y borrado en Firestore, con escucha automatica de modificaciones.
+- Estado central de los combates en `FantasyViewModel` con `StateFlow`.
+- Registro, inicio de sesion y recuperacion de contrasena por Firebase Authentication.
+- Edicion y borrado de registros propios, con validacion en cliente y reglas del servidor.
+- Imagenes locales o imagenes mediante URL con Glide.
+- SMS con informacion del mejor luchador, bajo pulsacion del usuario y permiso Android.
 
-1. Clonar o descargar este repositorio.
-2. Abrir la carpeta raíz en Android Studio, donde están settings.gradle.kts y gradlew.bat.
-3. Sincronizar Gradle y permitir la instalación del SDK o JDK solicitado por el IDE.
-4. Seleccionar un móvil o emulador con Android 7.0 / API 24 o superior.
-5. Ejecutar el módulo app.
+## Configuracion obligatoria
 
-El proyecto utiliza compileSdk 37, Gradle 9.6.0, AGP 9.4.1, Kotlin 2.2.10, Navigation 3 1.2.1 y Material 3 1.5.0-rc01. La configuración del daemon solicita JDK 25. Se mantienen las versiones del ZIP suministrado.
-
-## Documentación
-
-- [Guía completa en PDF](docs/Guia_KenganFantasy.pdf)
-- [Explicación del código y capturas](docs/GUIA.md)
-- [Capturas reales del móvil](docs/capturas)
-- [Imágenes de fragmentos del código](docs/codigo)
+**Lee [docs/PRACTICA_IV_CONFIGURACION.md](docs/PRACTICA_IV_CONFIGURACION.md)**.
+Es necesario añadir manualmente `app/google-services.json` desde el proyecto Firebase,
+activar Email/Password y publicar las reglas de `firestore.rules`. El JSON real no se
+incluye en este repositorio.
 
 ## Estructura
 
-### Vista de la aplicación
-
-<img src="docs/capturas/01-lista.png" alt="Lista de combates" width="240"> <img src="docs/capturas/02-detalle.png" alt="Detalle y estadísticas" width="240"> <img src="docs/capturas/03-formulario.png" alt="Formulario de creación" width="240">
-
 ```text
 app/src/main/java/com/example/fantasy_kengan/
-  MainActivity.kt                 Inicio de Compose
-  model/Luchador.kt              Datos de una actuación
-  data/LuchadoresData.kt         Listas y registros iniciales
-  navigation/Keys.kt             Destinos
-  navigation/Navigation.kt       Pila, lista compartida y eventos
-  ui/componentes/               Búsqueda, desplegable y tarjeta
-  ui/pantallas/Pantallas.kt      PantallaLista
-  ui/pantallas/PantallaCrear.kt  Formulario
-  ui/pantallas/PantallaDetalle.kt Estadísticas e información
-  ui/theme/                     Colores y tipografía
+  MainActivity.kt
+  model/Luchador.kt
+  data/LuchadoresData.kt
+  data/FirebaseRepository.kt
+  shared/FantasyViewModel.kt
+  shared/AuthViewModel.kt
+  navigation/Keys.kt
+  navigation/Navigation.kt
+  ui/pantallas/PantallaAcceso.kt
+  ui/pantallas/Pantallas.kt
+  ui/pantallas/PantallaCrear.kt
+  ui/pantallas/PantallaDetalle.kt
+  ui/componentes/
 ```
 
-## Comprobaciones realizadas el 15 de noviembre de 2026
+La documentacion y capturas de la practica anterior siguen disponibles en `docs/`.
+Esas capturas pertenecen a la version anterior, no a la version con Firebase.
 
-- Compilación `assembleDebug`: correcta.
-- `testDebugUnitTest`: correcta. La prueba existente es la comprobación aritmética de la plantilla, no una prueba funcional de toda la aplicación.
-- Capturas reales de lista, detalle, formulario, calendario, borrado y búsqueda obtenidas en un móvil conectado. El usuario realizó las pulsaciones y se capturaron las pantallas por ADB.
-- Se comprobó visualmente el filtro Fu → Furumi Pharma y el detalle de Ohma con un registro y media de 80,0.
-- No se confirmó ningún borrado ni se creó un combate durante esta sesión de capturas.
+## Estado de validacion
 
-## Límites de esta versión
-
-Los registros se mantienen en memoria mediante remember y mutableStateListOf. Los cambios no se conservan al reiniciar la aplicación ni se garantiza conservarlos al recrear la actividad. No hay base de datos, API ni conexión con estadísticas reales.
-
-Las tarjetas del ZIP muestran retrato, nombre, empresa, rival y fecha; los puntos se consultan en el detalle. Tres empresas iniciales tienen colores propios y las demás comparten el color alternativo del tema. Las biografías son breves y contienen también explicaciones de la aplicación: conviene ampliarlas si el profesor exige una biografía extensa. Los ejemplos iniciales usan guiones en la fecha y el formulario genera fechas con barras.
-
-Se conserva el código de aplicación del ZIP. Solo se añade documentación y se amplían las exclusiones de .gitignore para no publicar cachés, compilaciones ni configuración local.
-
-Las imágenes y los personajes pertenecen a sus respectivos titulares. Este repositorio es una práctica educativa; no se declara una licencia sobre material ajeno.
+Se ha preparado la integracion en el repositorio. **No se ha podido compilar ni probar
+esta rama con Firebase real** sin el archivo `google-services.json` local ni
+acceso al proyecto Firebase. Completa la configuracion y ejecuta la aplicacion en
+Android Studio antes de la entrega.

@@ -21,3 +21,6 @@ local.properties
 *.jks
 *.keystore
 .env
+
+# Configuracion Firebase local. NO subir la configuracion real.
+app/google-services.json

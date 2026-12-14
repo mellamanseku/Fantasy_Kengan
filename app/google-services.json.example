@@ -1,0 +1,4 @@
+{
+  "_comentario": "NO ES EL ARCHIVO REAL. Descarga google-services.json desde Firebase Console y colocalo en app/. No subas el archivo real al repositorio.",
+  "applicationId": "com.example.fantasy_kengan"
+}
