@@ -42,9 +42,10 @@ app/src/main/java/com/example/fantasy_kengan/
 La documentacion y capturas de la practica anterior siguen disponibles en `docs/`.
 Esas capturas pertenecen a la version anterior, no a la version con Firebase.
 
-## Estado de validacion
+## Verificación
 
-Se ha preparado la integracion en el repositorio. **No se ha podido compilar ni probar
-esta rama con Firebase real** sin el archivo `google-services.json` local ni
-acceso al proyecto Firebase. Completa la configuracion y ejecuta la aplicacion en
-Android Studio antes de la entrega.
+La aplicación compiló con la configuración local de Firebase y se abrió en un Redmi 13.
+Con dos cuentas temporales se comprobó directamente en Firebase el registro, el inicio
+de sesión y que otra cuenta no puede editar un combate ajeno. La
+[guía de configuración](docs/PRACTICA_IV_CONFIGURACION.md#verificación) detalla lo
+probado y lo que queda por comprobar desde la interfaz.

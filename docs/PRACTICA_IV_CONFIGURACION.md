@@ -50,9 +50,17 @@ referencia, pero no se insertan automáticamente en Firestore para evitar duplic
 atribuirlos a un usuario equivocado. La colección nueva se inicia vacía y cada usuario
 puede crear sus combates.
 
-## Verificación pendiente
+## Verificación
 
-La integración depende de crear/registrar la app en Firebase y del archivo
-`app/google-services.json` local. El código publicado no ha sido compilado ni
-ejecutado en el dispositivo desde este entorno. Revisa Sync, Build y los flujos reales
-de login, creación, cambios en tiempo real, edición, borrado y SMS antes de entregar.
+- **Android:** Gradle completó `assembleDebug` y `testDebugUnitTest`. El APK de
+  depuración se instaló en un Redmi 13 y abrió la pantalla de acceso.
+- **Firebase:** con dos cuentas temporales se comprobó el registro y el inicio de
+  sesión. El propietario pudo crear, leer, editar y borrar un combate. La segunda
+  cuenta pudo leerlo pero no editarlo; sin sesión, la lectura fue denegada.
+  Se eliminaron ambas cuentas y el combate de prueba.
+- **Por comprobar en el móvil:** el recorrido completo desde la interfaz y el envío
+  de SMS. Las pruebas de Firebase se hicieron directamente contra el servicio,
+  no desde las pantallas de la app.
+
+Para compilar una copia nueva sigue los pasos de configuración anteriores. El archivo
+`app/google-services.json` no está en el repositorio.
